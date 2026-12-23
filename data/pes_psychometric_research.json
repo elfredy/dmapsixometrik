@@ -1,0 +1,575 @@
+{
+  "metadata": {
+    "title": "Beynəlxalq Məşğulluq Xidmətlərində (PES) Psixometrik və Bacarıq Qiymətləndirmə Araşdırması",
+    "version": "1.0.0",
+    "created_at": "2026-11-25",
+    "target_domain": "Public Employment Services (PES) / Dövlət Məşğulluq Agentliyi (DMA)",
+    "purpose": "Dövlət məşğulluq sahəsində psixometrik test demosu üçün beynəlxalq təcrübə, elmi metodologiya, uğur/uğursuzluq dərsləri və memarlıq əsaslarının strukturlaşdırılmış məlumat bazası",
+    "primary_languages_covered": ["en", "de", "fr", "nl", "et", "ko", "fi", "az"],
+    "evidence_horizon": "2011-2026 (2024-2026 OECD, EC, IAB, DEWR, EU Digital Omnibus yenilənmələri daxil)"
+  },
+  "global_macro_benchmarks": {
+    "oecd_pes_adoption_rates": {
+      "sample_scope": "39 OECD və AB ölkəsi üzrə 41 Dövlət Məşğulluq Xidməti (2023-2026 hesabatları)",
+      "metrics_percent": {
+        "online_registration": 90,
+        "vacancy_search_portals": 95,
+        "jobseeker_profiling_tools": 78,
+        "jobseeker_vacancy_matching": 78,
+        "individual_action_plan_management": 71,
+        "training_search_tools": 73,
+        "skills_gap_distance_mapping": 59,
+        "career_path_recommendation_by_skills_and_history": 45,
+        "career_path_recommendation_by_interests": 43,
+        "digital_skills_testing_tools": 40,
+        "almp_targeting_tools": 34,
+        "ai_assisted_vacancy_matching": 20,
+        "ai_chatbots_client_support": 17,
+        "ai_powered_profiling": 16
+      },
+      "source_urls": [
+        "https://www.oecd.org/en/publications/strengthening-individualised-support-for-jobseekers-furthest-from-the-labour-market-in-greece_e732645e-en/full-report/digital-solutions-for-vulnerable-jobseekers-evidence-and-approaches-from-oecd-countries_f4d76355.html",
+        "https://www.oecd.org/en/publications/the-role-of-public-employment-services-in-promoting-an-inclusive-nordic-common-labour-market_54cec4d6-en/full-report/the-use-of-digital-technologies-to-enhance-nordic-pes-provision_91c2d108.html"
+      ]
+    },
+    "paradigm_shifts": [
+      {
+        "id": "shift_holistic_skills",
+        "from": "Yalnız diplom, CV və tək peşə marağı (RIASEC) ölçümü",
+        "to": "Çoxqatlı qiymətləndirmə: maraqlar + iş dəyərləri + yumşaq/transversal bacarıqlar + psixoloji hazırlıq + rəqəmsal muxtariyyət",
+        "evidence": "EC PES Network (2023, 2026), OECD Skills Profiling Tool (2023)"
+      },
+      {
+        "id": "shift_micro_modular",
+        "from": "60-240 dəqiqəlik ağır, məcburi psixotexniki batareyalar",
+        "to": "5-12 dəqiqəlik mobil-əsaslı, fasilə verilib davam edilə bilən modul və ya adaptiv formatlar",
+        "evidence": "UK Skills Health Check ləğvi, VDAB Oriënt 2.0 (45 dəq -> 10 dəq), Almaniya MySkills ləğvi"
+      },
+      {
+        "id": "shift_empowerment_signalling",
+        "from": "Defisit vurğulayan, cəza/kəsmə məqsədli yoxlama",
+        "to": "Güclü tərəfləri üzə çıxaran və işəgötürənə etibarlı siqnal (Skills Certificate / Passport) verən yanaşma",
+        "evidence": "Dünya Bankı Harambee RCT (+17% məşğulluq, +34% qazanc), IAB MySkills tənqidi"
+      },
+      {
+        "id": "shift_blended_human_oversight",
+        "from": "Tam avtomatlaşdırılmış rəqəmsal təyinat və ya qara qutu AI skorinqi",
+        "to": "İzah edilə bilən rəqəmsal diaqnostika + məsləhətçi ilə hibrid müzakirə (Human-in-the-loop)",
+        "evidence": "Niderland UWV hibrid RCT (€115M ROI), Estoniya OTT 2025 Ombudsman auditi, EU AI Act"
+      }
+    ]
+  },
+  "country_benchmarks": [
+    {
+      "country": "Almaniya",
+      "organization": "Bundesagentur für Arbeit (BA) / IAB",
+      "model_architecture": "3 pilləli həyat-mərhələsi modeli (Erkən yönləndirmə, Yetkin yenidənqurma, Peşə psixologiyası + Praktiki validasiya)",
+      "tools": [
+        {
+          "name": "Check-U",
+          "target_group": "Gənclər (8-11+ sinif) və peşə dəyişən yetkinlər",
+          "duration_minutes": "95-105 (modul şəkildə)",
+          "annual_usage": "741,000 qeydiyyat (2022/23)",
+          "constructs_measured": [
+            "Zamanlı obyektiv qabiliyyət tapşırıqları (mətn anlama, hesablama, fəza və mexaniki-texniki düşüncə)",
+            "Özünüqiymətləndirilən sosial və praktiki bacarıqlar (komanda, məsuliyyət, yaradıcılıq, əl qabiliyyəti)",
+            "Peşə maraqları və iş şəraiti üstünlükləri"
+          ],
+          "output": "600+ peşə təhsili və ixtisasla uyğunluq profili, məsləhətçi görüşü üçün baza",
+          "key_lesson": "Obyektiv mini-tapşırıqlarla özünüqiymətləndirmənin birləşdirilməsi və sosial təsirlərdən kənar yeni peşələrin açılması"
+        },
+        {
+          "name": "New Plan",
+          "target_group": "İşləyənlər, işsizlər və əmək bazarına qayıdan yetkinlər",
+          "duration_minutes": "Modula görə 120 dəqiqəyə qədər",
+          "annual_usage": "389,000 ziyarət (2023)",
+          "constructs_measured": [
+            "Koqnitiv potensial modulları",
+            "İş münasibəti, sosial bacarıqlar və motivasiya",
+            "Əvvəlki iş təcrübəsi üzərindən transfer bacarıqları"
+          ],
+          "unique_feature": "'Inspirieren lassen' (İlham al) — eyni təhsil/peşəyə sahib insanların realda hansı yeni peşələrə keçid etdiyini göstərir və təlimlərə bağlayır",
+          "key_lesson": "Yetkinlərə 'hansı kursla hansı qonşu peşəyə keçə bilərəm' göstəricisi abstrakt testdən daha motivasiyaedicidir"
+        },
+        {
+          "name": "Berufspsychologischer Service (BPS) — DELTA",
+          "target_group": "Xüsusi diaqnostika tələb edən işaxtaranlar, gənclər, sağlamlıq məhdudiyyəti olanlar",
+          "duration_minutes": "120-180 (psixoloqla fərdi + kompüter testi)",
+          "annual_usage": "180,000-240,000 xidmət (2023)",
+          "constructs_measured": [
+            "Məntiqi, riyazi, verbal, fəza intellektual performansı",
+            "Peşə maraqları inventarı",
+            "Situational Judgement Tests (SJT) ilə motivasiya və dözümlülük",
+            "Davranış müşahidəsi və bioqrafik müsahibə"
+          ],
+          "output": "Məsləhətçi üçün psixoloji rəy (Gutachten) + namizəd üçün fəaliyyət yönümlü hesabat",
+          "key_lesson": "Potensial proqnozu ('yeni peşə öyrənə bilərmi?') ilə mövcud peşə bilik yoxlamasının ayrılması"
+        },
+        {
+          "name": "Gesucht-gefunden: ICH! və Abenteuer Berufe",
+          "target_group": "13+ yaş yeniyetmələr və oxu çətinliyi olan gənclər",
+          "duration_minutes": "15-45",
+          "annual_usage": "239,000 (ICH!) + 153,000 (Abenteuer Berufe) (2023)",
+          "constructs_measured": ["12 əsas güclü tərəf (izahat, əl bacarığı, empatiya, stresə davamlılıq və s.)"],
+          "key_lesson": "Avatar, hekayə və video/tapmaca əsaslı aşağı baryerli gamifikasiya kütləvi iştirak yaradır"
+        },
+        {
+          "name": "MySkills (UĞURSUZLUQ / DAYANDIRILMIŞ NÜMUNƏ)",
+          "target_group": "Rəsmi diplomu olmayan və ya xarici diplomlu 25+ işaxtaranlar",
+          "duration_minutes": "180-240 (3-4 saat)",
+          "usage_total": "5 ildə cəmi 12,980 test (2017-2022) — BA tərəfindən 1 dekabr 2022-də dayandırılıb",
+          "constructs_measured": ["30 peşə üzrə 125 video/şəkil əsaslı peşəkar fəaliyyət biliyi sualı (12 dildə)"],
+          "failure_reasons": [
+            "3-4 saatlıq test müddəti və yüksək imtahan stresi",
+            "İşsizin testdən keçmək əvəzinə tez iş tapmağa üstünlük verməsi",
+            "Defisit-vurğulu nəticə dizaynı namizədləri ruhdan salırdı (çoxuna aşağı bal çıxırdı)",
+            "Məsləhətçilər nəticəni interpretasiya edə bilmirdi və real iş sınaqlarına (MAG/MAT — ildə 922,818 nəfər) üstünlük verirdi",
+            "İşəgötürənlər sertifikatı tanımırdı"
+          ]
+        }
+      ],
+      "source_urls": [
+        "https://doku.iab.de/forschungsbericht/2024/fb2624.pdf",
+        "https://www.arbeitsagentur.de/bildung/welche-ausbildung-welches-studium-passt/check-u-faq",
+        "https://www.arbeitsagentur.live/ueber-uns/berufspsychologischer-service/psychologische-begutachtung"
+      ]
+    },
+    {
+      "country": "Böyük Britaniya",
+      "organization": "Department for Work and Pensions (DWP) / National Careers Service",
+      "tools": [
+        {
+          "name": "Skills Health Check (KÖHNƏ / LƏĞV EDİLMİŞ)",
+          "status": "Dayandırılıb",
+          "duration_minutes": "Hər modul 15-25 dəqiqə (cəmi 12 bölmə)",
+          "constructs_measured": [
+            "Şəxsi bacarıqlar, maraqlar, şəxsi üslub, motivasiya",
+            "6 zamanlı qabiliyyət testi: rəqəmsal, verbal, məlumat yoxlama, mexaniki, fəza, abstrakt məntiq"
+          ],
+          "key_lesson": "Ağır çoxmodullu koqnitiv batareya ümumi dövlət portalı üçün yüksək tərk etmə (drop-off) riski yaratdığı üçün ləğv edilib"
+        },
+        {
+          "name": "Discover your skills and careers (AKTİV)",
+          "status": "Aktiv",
+          "duration_minutes": "5-10 dəqiqə",
+          "item_count": 40,
+          "constructs_measured": ["Maraqlar, iş üstünlükləri və motivasiya klasterləri"],
+          "ux_features": [
+            "Referans kodu ilə yarımçıq saxlayıb qayıtmaq imkanı",
+            "Məcburi ekran oxuyucusu (screen reader) əlçatanlığı",
+            "Aydın xəbərdarlıq: 'düz və ya səhv cavab yoxdur, təlimat deyil, istiqamət siyahısıdır'"
+          ],
+          "source_urls": [
+            "https://nationalcareers.service.gov.uk/discover-your-skills-and-careers",
+            "https://warwick.ac.uk/fac/soc/ier/publications/2011/jb_sab_new_approaches_to_profiling_and_holistic_assessment.pdf",
+            "https://pigment.is/blogs/blogs/national-careers-skills-assessment"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ABŞ (+ Finlyandiya 2026 adaptasiyası)",
+      "organization": "U.S. Department of Labor (O*NET) & Jyväskylä Universiteti (Puonti et al., 2026)",
+      "tools": [
+        {
+          "name": "O*NET Interest Profiler Short Form (IP-SF)",
+          "license": "CC BY-ND 4.0 / O*NET Tools Developer License (modifikasiya və yerliləşdirməyə açıq)",
+          "item_count": 60,
+          "scale": "5-ballıq Likert (0-4 çəki: Strongly Dislike -> Strongly Like; hər RIASEC şkalası 10 sual, 0-40 bal)",
+          "psychometrics": {
+            "original_cronbach_alpha": "0.78 - 0.87",
+            "finnish_2026_mcdonald_omega": "0.81 - 0.91 (N=558)",
+            "rthor_correspondence_index": 0.83,
+            "mds_stress": 0.01,
+            "mds_vaf_r2": 0.88,
+            "convergent_correlation_with_native_tool": "0.69 - 0.88",
+            "dream_job_hit_rate": "50% (tək şkala 46%, birləşdirilmiş 63%)"
+          },
+          "cultural_adaptation_lessons_2026": [
+            "Orijinaldakı emojilər mədəni çaşqınlıq yaratmamaq üçün çıxarılıb və aydın mətn lövbərləri ilə əvəz olunub",
+            "'Dislike' termini yerli dildə 'bəyənməmək/xoşlamamaq' kimi neytrallaşdırılıb",
+            "Tərs-tərcümə (back-translation) + ikidilli karyera mütəxəssisi rəyi vacibdir"
+          ],
+          "legal_restriction": "Minimum 8-ci sinif oxu səviyyəsi; yalnız karyera kəşfi üçündür, işə qəbul seçimində (selection) istifadə edilə bilməz"
+        },
+        {
+          "name": "O*NET Mini Interest Profiler (Mini-IP)",
+          "item_count": 30,
+          "target_platform": "Mobil cihazlar",
+          "psychometrics": {
+            "cronbach_alpha": "0.70 - 0.75 (ortalama 0.73)",
+            "first_letter_riasec_agreement_with_short_ip": "73%",
+            "validation_samples": "N=1,061 və N=575",
+            "quality_control": "2 diqqət yoxlama sualı + düz cavab şablonu (85% eyni cavab) filtri"
+          }
+        },
+        {
+          "name": "O*NET Work Importance Profiler (WIP-C)",
+          "theory": "Minnesota Theory of Work Adjustment (TWA)",
+          "structure": "21 ədəd 5-variantlı sıralama dəsti + 21 mütləq vaciblik təsdiqi -> 6 iş dəyəri (Nailiyyət, Müstəqillik, Tanınma, Münasibətlər, Dəstək, İş şəraiti)",
+          "consistency_metric": "Kendall's zeta (<= 0.50 olan təsadüfi/diqqətsiz cavablar avtomatik bayraqlanır; norma ortalama 0.84)",
+          "caveat": "İpsativ sıralama olduğuna görə Cronbach alpha aşağı görünə bilər (0.39-0.80); ardıcıllıq Kendall zeta ilə ölçülməlidir"
+        }
+      ],
+      "source_urls": [
+        "https://www.onetcenter.org/dl_files/Mini-IP.pdf",
+        "https://www.onetcenter.org/dl_files/IPSF_Linking.pdf",
+        "https://journals.sagepub.com/doi/10.1177/10690727261493137"
+      ]
+    },
+    {
+      "country": "Fransa",
+      "organization": "France Travail (keçmiş Pôle emploi) / DGEFP",
+      "tools": [
+        {
+          "name": "MRS (Méthode de Recrutement par Simulation)",
+          "method": "CV və diplom tələb etməyən, konkret iş tapşırıqlarını analogiya ilə modelləşdirən praktiki simulyasiya",
+          "duration_minutes": "Yarım gün (işəgötürənlə əməkdaşlıqda)",
+          "constructs_measured": ["Transfer olunan vərdişlər (habiletés): təlimat/norma əməli, təzyiq altında iş, uzunmüddətli diqqət, komanda işi"],
+          "key_lesson": "Məlumat və diplom çatışmazlığı olan namizədləri CV əvəzinə iş davranışı ilə işəgötürənə çıxarmaq"
+        },
+        {
+          "name": "Diagoriente",
+          "target_group": "Gənclər və əmək bazarından uzaq düşmüş böyüklər (əmək bazarından uzaq 117 nəfərlə kəşfiyyat müsahibələri əsasında adaptasiya)",
+          "method": "Qeyri-peşəkar və gündəlik həyat təcrübələrindən (evdarlıq, könüllülük, idman, qeyri-formal iş) transversal bacarıqların çıxarılması",
+          "key_lesson": "Özünəinamı aşağı olan və bacarıqlarını sözlə ifadə edə bilməyən işaxtaranlar üçün CV-siz özünü-təqdimat körpüsü"
+        },
+        {
+          "name": "Pix emploi",
+          "framework": "EU DigComp",
+          "item_count": 20,
+          "timing": "Qeydiyyatdan 2 gün sonra",
+          "scoring_tiers": [
+            "50%-dən aşağı: çox məhdud rəqəmsal muxtariyyət -> baza rəqəmsal savadlılıq dəstəyi",
+            "50%-80%: orta muxtariyyət -> rəqəmsal PES xidmətlərindən istifadə təlimi",
+            "80%-dən yuxarı: muxtar -> tam onlayn özünəxidmət"
+          ],
+          "ux_features": ["Fasilə verib qayıtmaq olur", "Axtarış motorundan kömək almağa icazə verilir (real həyat simulyasiyası)"]
+        }
+      ],
+      "governance": "2022 Etik AI Xartiyası və tərkibində işsizlərin və işəgötürənlərin nümayəndələri olan 11 nəfərlik Etika Komitəsi",
+      "source_urls": [
+        "https://www.francetravail.fr/employeur/vos-recrutements/selectionnez-des-candidats/la-methode-de-recrutement-par-si.html",
+        "https://diagoriente.gitbook.io/diagoriente/presentations-detaillee-des-realisations-et-chantiers/diagoriente-tout-public",
+        "https://ec.europa.eu/social/BlobServlet?docId=26999&langId=en"
+      ]
+    },
+    {
+      "country": "Niderland",
+      "organization": "UWV (Uitvoeringsinstituut Werknemersverzekeringen)",
+      "tools": [
+        {
+          "name": "Werkverkenner (Work Profiler)",
+          "validation": "550 ilkin sualdan kəsiyəli (cross-sectional) və uzunmüddətli (longitudinal) tədqiqatla cəmi 20 suala endirilib",
+          "timing": "İşsizliyin ilk 3 ayı ərzində",
+          "constructs_measured": [
+            "İş axtarışı niyyəti və davranış aktivliyi",
+            "İşə qayıtmaqda özünəinam (self-efficacy)",
+            "İş motivasiyası və qavranılan maneələr",
+            "Fiziki əmək qabiliyyəti, dil, təhsil və ev təsərrüfatı amilləri"
+          ],
+          "output": "12 ay ərzində işə qayıtma ehtimalı + məsləhətçi görüşü üçün fərdi maneə diaqnostikası",
+          "empirical_roi": "2017-2020 RCT: hibrid model (onlayn + məsləhətçi söhbəti) yalnız onlayn xidmətlə müqayisədə 30 ayda €115 milyon müsbət ROI verib",
+          "points_of_attention": "Yalnız əmək bazarı göstəriciləri (LMI) olmadan sırf yumşaq faktorlara əsaslanmaq məsləhətçilərdə şübhə doğura bilir; ikisi birləşdirilməlidir"
+        },
+        {
+          "name": "CompetentNL",
+          "structure": "3,200 standart termin (40 hard bacarıq, 60 soft bacarıq, 5,000+ tapşırıq, iş şəraiti) — ESCO iyerarxiyası ilə əlaqəli",
+          "purpose": "Kadr çatışmazlığı olan peşələrə bacarıq-oxşarlığı ilə keçid (occupation-to-occupation mobility)"
+        }
+      ],
+      "source_urls": [
+        "https://www.cedefop.europa.eu/en/tools/resources-guidance/handbook-transferability/case-studies/work-profiler-werkverkenner",
+        "https://www.oecd.org/en/publications/the-role-of-public-employment-services-in-promoting-an-inclusive-nordic-common-labour-market_54cec4d6-en/full-report/the-use-of-digital-technologies-to-enhance-nordic-pes-provision_91c2d108.html"
+      ]
+    },
+    {
+      "country": "Belçika",
+      "organization": "VDAB (Flandriya) və Forem (Valloniya)",
+      "tools": [
+        {
+          "name": "VDAB Oriënt 2.0",
+          "method": "AI-adaptiv Bəli/Xeyr maraq və peşə yönləndirmə testi + real vakansiya tələbi göstəricisi",
+          "efficiency_gain": "Sual sayı 114 -> 58-ə düşüb; müddət 45 dəqiqədən 10 dəqiqəyə (~80% azalma) enib",
+          "fairness_lesson": "VDAB AI profilləşdirmə prototipi dəqiqliyi 58%-dən 66%-ə qaldırsa da, xarici mənşəlilərə qarşı qərəzi (bias) artırdı (Desiere & Struyven, 2020) -> 7 nəfərlik Etika Şurası yaradıldı"
+        },
+        {
+          "name": "Forem DOCIMO + Rəqəmsal Muxtariyyət Triajı",
+          "method": "50+ peşə üzrə 30-60 suallıq skrininq (şəkil, texniki plan, mp3/mp4 video ilə) + 4 suallıq ilkin rəqəmsal giriş testi",
+          "key_lesson": "Media əsaslı suallar oxu-yazı bacarığı məhdud olan fəhlə və sənətkarları ədalətsiz sıxışdırmır"
+        }
+      ],
+      "source_urls": [
+        "https://www.oecd.org/en/publications/strengthening-individualised-support-for-jobseekers-furthest-from-the-labour-market-in-greece_e732645e-en/full-report/digital-solutions-for-vulnerable-jobseekers-evidence-and-approaches-from-oecd-countries_f4d76355.html",
+        "https://ec.europa.eu/social/BlobServlet?docId=26999&langId=en"
+      ]
+    },
+    {
+      "country": "Estoniya",
+      "organization": "Eesti Töötukassa (Tartu Universiteti + Nortal)",
+      "tools": [
+        {
+          "name": "OTT (Decision Support Tool)",
+          "method": "Gradient Boosting ML modeli (5 illik tarixi data, 45-60 dəyişən: təhsil, ICT, sosial dəstək, regional vakansiyalar)",
+          "output": "180 gün ərzində iş tapma və yenidən işsiz qalma ehtimalı + qərarı izah edən əsas 10 faktor",
+          "reported_accuracy": "95% (OECD 2022 hesabatına görə)",
+          "legal_audit_2025": "Estoniya Hüquq Kansleri (Ombudsman) 2025-də təsdiqləyib ki, OTT yalnız məsləhətçiyə köməkçi alətdir, yekun qərarı məsləhətçi verir və məcburi rəy dövrəsi (feedback loop) mövcuddur"
+        }
+      ],
+      "source_urls": [
+        "https://ec.europa.eu/social/BlobServlet?docId=28077&langId=en",
+        "https://www.oiguskantsler.ee/sites/default/files/2025-05/Prognoosimudeli%20OTT%20kasutamine%20Eesti%20Tootukassa%20toos.pdf"
+      ]
+    },
+    {
+      "country": "Cənubi Koreya",
+      "organization": "KEIS (Korea Employment Information Service) — Worknet",
+      "tools": [
+        {
+          "name": "12 Yetkin Peşə Psixoloji Test Paketi",
+          "tests": [
+            "Peşə Üstünlüyü Testi S-tip (Qısa) və L-tip (Uzun: Maraq + Şəxsiyyət + Həyat tarixçəsi)",
+            "İş Axtarışına Hazırlıq Testi (Job-Search Readiness): işsizlik stresinə uyğunlaşma, iş axtarışı motivasiyası, iş axtarışı texnikaları",
+            "Sahibkarlıq Qabiliyyəti Testi (Entrepreneurship Aptitude — DMA özünüməşğulluq proqramları üçün çox oxşar ideya!)",
+            "İş Dəyərləri Testi, Satış/IT baza səriştə testləri, Orta yaşlılar və Miqrantlar üçün hazırlıq testləri"
+          ],
+          "key_lesson": "İş axtarışı stresi və motivasiyası aşağı çıxan işsizləri əvvəlcə psixoloji-motivasiya ('Achievement') proqramına yönləndirmək; həmçinin ayrıca Sahibkarlıq testi"
+        }
+      ],
+      "source_urls": [
+        "https://www.keis.or.kr/keis/ko/bbs/227/detail.do?pageIndex=1&pstSn=61035"
+      ]
+    },
+    {
+      "country": "Sinqapur, Kanada və Avstraliya",
+      "organization": "Workforce Singapore (WSG), Job Bank Canada, DEWR Australia",
+      "highlights": [
+        {
+          "country": "Sinqapur",
+          "tool": "CareersFinder + MySkillsFuture",
+          "feature": "Qısa viktorina + mövcud bacarıqlardan qonşu peşələrə keçid tövsiyəsi ('sənin kimi neçə nəfər bu keçidi edib') + 5 suallıq İş Şəxsiyyəti mini-testi + Peşə Marağı/Bacarıq İnamı/İş Dəyərləri"
+        },
+        {
+          "country": "Kanada",
+          "tool": "Job Bank Career Quizzes + Job Transition Tool (OaSIS)",
+          "feature": "6 ayrı 5-10 dəqiqəlik test (Interests, Abilities, Work Activities [Data/People/Things], Work Values, Multiple Intelligences, Learning Style) + bacarıq boşluğunu aradan qaldırmaq üçün tələb olunan təlim müddəti hesablanması"
+        },
+        {
+          "country": "Avstraliya",
+          "tool": "Job Seeker Snapshot / JSCI (yenilənib: 04.12.2025) & Your Career Quiz",
+          "feature": "Logistik reqressiya ilə uzunmüddətli işsizlik riski və rəqəmsal xidmət uyğunluğu; lakin bal hədlərinin şəffaf olmaması Parlament komitəsində tənqid edilib"
+        }
+      ],
+      "source_urls": [
+        "https://content.mycareersfuture.gov.sg/career-planning-latest-ai-technology-help-singaporean-jobseekers/?s=job+search",
+        "https://www.jobbank.gc.ca/career-planning/quizzes",
+        "https://www.dewr.gov.au/job-seeker-assessment-framework"
+      ]
+    }
+  ],
+  "empirical_rct_and_multicountry_evidence": [
+    {
+      "study": "Cənubi Afrika Bacarıq Sertifikatı RCT (Carranza, Garlick, Orkin & Rankin, 2020 / Harambee & Dünya Bankı)",
+      "sample": "N = 6,891 (18-29 yaş işaxtaranlar, 5,000 nəfərlik norma qrupu)",
+      "measures_used": [
+        "Hesablama (Numeracy) və Oxu-anlama (Literacy)",
+        "Konsept formalaşdırma (Concept formation)",
+        "Planlama qabiliyyəti (Hit15 kompüter oyunu)",
+        "Diqqət (Focus), Ünsiyyət",
+        "Əzmkarlıq (Grit Scale, Duckworth) və Problem Həlletmə İnventarı"
+      ],
+      "scoring_format": "Tersil (Üst 33% / Orta 33% / Aşağı 33%) — mütləq baldan daha aydın qəbul olunub; Efiopiyada alt 50% + üst desillər tətbiq edilib",
+      "causal_impacts": {
+        "employment_increase_percent": 17,
+        "weekly_earnings_increase_percent": 34,
+        "hourly_wage_increase_percent": 20,
+        "roi_multiple_in_3_months": "2.3x (test + çap xərclərinə nisbətən)",
+        "strongest_beneficiary": "Ali təhsil diplomu və rəsmi iş tarixçəsi olmayan işaxtaranlar (siqnal effekti)"
+      },
+      "benchmarking_rules": {
+        "minimum_norm_sample": 300,
+        "pilot_reliability_threshold_cronbach_alpha": 0.7,
+        "recalibration_frequency_months": 12
+      },
+      "source_url": "https://documents1.worldbank.org/curated/en/230121635847848114/pdf/Guide-to-Job-Seeker-Skills-Certificate-Programme.pdf"
+    },
+    {
+      "study": "İordaniya Gənclər Əmək Bazarı Psixometrik Tədqiqatı (Groh, Krishnan, McKenzie, Vishwanath, 2015 / Dünya Bankı)",
+      "sample": "N = 1,567 məzun",
+      "measures_used": ["Koqnitiv qabiliyyət", "İngilis dili & Excel", "Big-5 şəxsiyyət", "10 yumşaq bacarıq üzrə qrup və rol oyunu"],
+      "key_findings": [
+        "Üst kvartil yumşaq bacarığa sahib namizədlər Big-5 və universitet qiymətlərindən əlavə olaraq ~30% daha yüksək maaş qazanıb",
+        "Qadınlarda məşğulluq: alt kvartil 41.7% vs üst kvartil 55.3%; kişilərdə 54.5% vs 64.7%",
+        "Uyğunlaşdırma zamanı maaş və iş şəraiti gözləntiləri nəzərə alınmadıqda namizədlər təklif olunan işləri rədd edir"
+      ],
+      "source_url": "https://doi.org/10.1093/wber/lhv005"
+    },
+    {
+      "study": "OECD Skills Profiling Tool Pilotu (Tuccio et al., 2023)",
+      "sample": "270 istifadəçi + 38 karyera məsləhətçisi (Çili, Kolumbiya, Meksika, Peru)",
+      "three_pillars": {
+        "hard_and_occupation_skills": "Təhsil səviyyəsi, yaxın peşə və iş fəaliyyətlərinin icra tezliyi",
+        "foundational_skills": "Savadlılıq (literacy), riyazi (numeracy) və rəqəmsal bacarıqlar",
+        "non_cognitive_soft_skills": [
+          "Müştəri və fərdi xidmət (Customer and personal service)",
+          "Vaxt və özünüidarəetmə (Time and self-management)",
+          "Motivasiya və öhdəlik (Motivation and commitment)",
+          "Yaradıcı düşüncə (Creative thinking)"
+        ]
+      },
+      "matching_algorithm": "İstifadəçi vektorunun O*NET / ISCO peşə tələbi profilinə ən qısa məsafə (shortest distance) üzrə sıralanması",
+      "source_urls": [
+        "https://www.oecd.org/en/publications/the-oecd-skills-profiling-tool-a-new-instrument-to-improve-career-decisions_598ff539-en.html",
+        "https://oecd-skillsprofilingtool.org/our-methodology"
+      ]
+    },
+    {
+      "study": "Gamifikasiya olunmuş SJT Konstrukt Validasiyası (Georgiou, Gouras & Nikolaou, 2019)",
+      "sample": "N = 321 (SJT) + N = 410 (Gamified SJT)",
+      "dimensions": ["Dözümlülük (Resilience)", "Adaptasiya (Adaptability)", "Çeviklik (Flexibility)", "Qərarvermə (Decision-Making)"],
+      "design_mechanics": {
+        "items_count": "25 ssenari (hərəsində 4 cavab variantı)",
+        "response_format": "Most likely (+1), Least likely (-1), neytral (0)",
+        "cfa_fit": "CFI = 0.91, RMSEA = 0.019"
+      },
+      "source_url": "https://owiwi.co.uk/wp-content/uploads/2019/07/Gamification-in-employee-selection.pdf"
+    }
+  ],
+  "psychometric_engineering_rules": {
+    "response_format_tradeoffs": [
+      {
+        "format": "Likert (1-5)",
+        "best_for": "Low-stakes karyera kəşfi, maraqlar (RIASEC), iş dəyərləri, motivasiya",
+        "pros": "Sürətli, aşağı koqnitiv yük, normativ müqayisə rahatdır",
+        "cons": "High-stakes mühitdə (müavinət/iş seçimi) şişirtməyə (faking) açıqdır; təsadüfi/düz xətt cavablara qarşı diqqət filtri tələb edir"
+      },
+      {
+        "format": "Balanslaşdırılmış Məcburi Seçim (Forced-Choice) & Thurstonian IRT (TIRT)",
+        "best_for": "Yalnız yüksək məsuliyyətli (high-stakes) seçim və çoxsaylı şkalalar",
+        "meta_analytic_finding": "Balanslaşdırılmış Forced-Choice saxtalaşdırmanı azaldır (d = 0.05-0.06, Cao & Drasgow 2019). LAKİN Bürkner et al. (2019) və PAD (2019) göstərir ki, cəmi 5 şkalalı testdə bərabər cəlbedici bloklara TIRT tətbiq etmək qismən ipsativ, qeyri-dəqiq bal verir və real iş performansı proqnozunu sıfra (rho = 0.00 vs CTT rho = 0.38) endirə bilər.",
+        "recommendation_for_demo": "5-6 ölçülü PES demosunda TIRT tətbiq etməyin; şəffaf Likert + SJT kombinasiyasından istifadə edin."
+      },
+      {
+        "format": "Situational Judgement Tests (SJT) & İş Analogiyası Tapşırıqları",
+        "best_for": "Yumşaq bacarıqlar, qərarvermə, stressə davamlılıq, işə hazırlıq",
+        "pros": "Özünü-təsvirdən daha obyektiv davranış siqnalı verir; məzmun işlə əlaqəli olduğundan namizəd reaksiyası müsbətdir",
+        "cons": "Demoqrafik/mədəni altqrup fərqlərini (subgroup differences) yoxlamaq və dil yükünü sadə saxlamaq lazımdır (CIPD review)"
+      }
+    ],
+    "data_quality_guards": [
+      "Eyni cavab şablonu (straight-lining: sualların >=85%-də eyni variant) aşkarlanması",
+      "Çox sürətli cavablama (speeding — məs. sual başına <1.5 saniyə) xəbərdarlığı",
+      "1-2 sadə diqqət yoxlama sualı (məs. Mini-IP təcrübəsi)",
+      "İpsativ sıralamalarda ardıcıllıq əmsalı (Kendall's zeta > 0.50)"
+    ]
+  },
+  "legal_ethical_and_standards": {
+    "eu_ai_act_and_digital_omnibus": {
+      "regulation": "Regulation (EU) 2024/1689 + Digital Omnibus Regulation (EU) 2026/1744",
+      "key_dates": {
+        "2025-02-02": "QADAĞALAR qüvvəyə minib: iş yerində/müsahibədə səs və ya mimika ilə emosiya analizi, sosial skorinq QADAĞANDIR; İşçilər üçün AI savadlılığı (Maddə 4) məcburidir",
+        "2026-08-02": "Şəffaflıq öhdəliyi (Maddə 50): istifadəçi AI/chatbot ilə ünsiyyətdə olduğunu bilməlidir",
+        "2027-12-02": "Annex III(4) High-Risk (məşğulluq, seçim, profilləşdirmə AI sistemləri) öhdəliklərinin tətbiqi (Digital Omnibus ilə 16 ay təxirə salınıb)"
+      },
+      "crucial_distinction": "Sabit ballama açarına malik normallaşdırılmış psixometrik sualnamələr + insan mütəxəssis şərhi AI sistemi sayılmır; namizədləri avtomatik sıralayan/rədd edən ML modelləri isə High-Risk AI-dır."
+    },
+    "gdpr_and_psychometric_standards": [
+      "GDPR Maddə 22: Tam avtomatlaşdırılmış hüquqi/məşğulluq qərarı (məsləhətçi müdaxiləsi olmadan müavinət və ya xidmət kəsilməsi) qadağandır",
+      "ISO 10667-1/-2 (2020) və DIN 33430: İş tələbi analizi -> standartlaşdırılmış tətbiq -> sənədləşdirmə -> ixtisaslı insan şərhi",
+      "ITC Guidelines (2nd Edition): Sadə hərfi tərcümə qadağandır — dil, mədəni ekvivalentlik, struktur və proqnoz validasiyası aparılmalıdır"
+    ]
+  },
+  "taxonomy_and_integration_apis": {
+    "esco": {
+      "name": "European Skills, Competences, Qualifications and Occupations (ESCO)",
+      "api_base_url": "https://ec.europa.eu/esco/api",
+      "auth_required": false,
+      "recommended_version_pin": "v1.2.0 / v1.2.1 (defolt köhnə v1.0.9 qaytarmaması üçün selectedVersion parametri mütləq verilməlidir)",
+      "isco_bridge": "Hər ESCO peşəsi ISCO-08 qrupuna (broaderIscoGroup) və essential/optional bacarıqlara bağlanır"
+    },
+    "onet_crosswalk": {
+      "name": "O*NET <-> ESCO Crosswalk",
+      "utility": "O*NET RIASEC və iş dəyəri vektorlarını Avropa/beynəlxalq ISCO-08 peşə kodlarına və bacarıqlarına bağlamaq imkanı verir"
+    }
+  },
+  "azerbaijan_dma_context": {
+    "agency": "Dövlət Məşğulluq Agentliyi (DMA)",
+    "existing_ecosystem": [
+      {
+        "component": "Peşəyönümü məsləhət xidməti",
+        "legal_basis": "AR Nazirlər Kabinetinin 11 iyun 2019-cu il tarixli 266 nömrəli Qərarı",
+        "delivery": "DMA filialları, DOST mərkəzləri (20 dəq söhbət + 45 dəq interaktiv sessiya, psixometrik testlər), təhsil müəssisələri və 'Alo Karyera'"
+      },
+      {
+        "component": "Peşələrin Atlası",
+        "role": "Əmək bazarında aktual və gələcəkyönümlü peşələr, tələb olunan bacarıqlar və perspektivlər bazası"
+      },
+      {
+        "component": "Mərkəzi Karyera Portalı",
+        "role": "'İş dəyərləri aləti', 'CV yarat', 'Məzunların məşğulluq reytinqi', 'Alo Karyera' vahid rəqəmsal məkanı"
+      },
+      {
+        "component": "BACAR platforması",
+        "role": "Distant peşə tədrisi (43 yenilənən peşə modulu), özünüməşğulluq qiymətləndirməsi və peşə diaqnostikası"
+      }
+    ],
+    "local_empirical_insight_2025": {
+      "source": "DMA Əmək Bazarı Bülleteni (Fevral 2025, 61 rayon, N = 8,709 şagird)",
+      "findings": {
+        "undecided_or_unsure_percent": 39.0,
+        "income_driven_choice_percent": 28.33,
+        "school_subject_strength_percent": 11.91,
+        "parental_advice_percent": 8.4,
+        "popularity_driven_percent": 6.72,
+        "entrance_score_constraint_percent": 4.45
+      },
+      "implication": "Azərbaycanda peşə seçimi böyük ölçüdə məlumatsızlıq və qazanc/valideyn təsiri üzərində qurulub; əmək bazarı reallığı + obyektiv potensial/bacarıq uyğunluğu göstərən psixometrik alətə güclü ehtiyac var."
+    },
+    "sources": [
+      "https://dma.gov.az/fealiyyet/funksional-istiqametler/geleceyin-emek-bazarina-hazirliq/peseyonumune-mesleheti",
+      "https://dma.gov.az/layiheler/reqemsal-layiheler/bacar",
+      "https://dma.gov.az/layiheler/reqemsal-layiheler/merkezi-karyera-portali",
+      "https://dma.gov.az/media/xeberler/pese-ve-ixtisas-secimi-ile-bagli-yeni-emek-bazari-bulleteni-hazirlanib"
+    ]
+  },
+  "design_principles_for_demo_planning": {
+    "target_completion_time_minutes": "8-12",
+    "recommended_4_layer_architecture": [
+      {
+        "layer": 1,
+        "name": "Kontekst & Rəqəmsal Triaj",
+        "inspired_by": "Belçika Forem / Fransa Pix emploi / İordaniya dərsi",
+        "purpose": "Məqsəd (ilk iş, karyera dəyişikliyi, özünüməşğulluq), oxu/rəqəmsal rahatlıq və minimum iş şəraiti gözləntisi"
+      },
+      {
+        "layer": 2,
+        "name": "Maraqlar & İş Dəyərləri (RIASEC + TWA)",
+        "inspired_by": "ABŞ O*NET Mini-IP / WIP / UK NCS / Finlyandiya 2026 adaptasiyası",
+        "purpose": "Şəxsin həvəs və motivasiya vektorunun çıxarılması"
+      },
+      {
+        "layer": 3,
+        "name": "Qeyri-Formal Bacarıqlar & Situasiya Davranışı (SJT)",
+        "inspired_by": "Fransa Diagoriente + MRS + Yunanıstan SJT (Georgiou et al., 2019)",
+        "purpose": "Rəsmi diplomdan kənar gündəlik/iş situasiyalarında yumşaq bacarıqların (uyğunlaşma, qərarvermə, stressə davamlılıq, müştəri fokusluq) ölçülməsi"
+      },
+      {
+        "layer": 4,
+        "name": "İş Axtarışı Hazırlığı & Psixoloji Baryerlər",
+        "inspired_by": "Niderland UWV Werkverkenner + Cənubi Koreya KEIS Job-Search Readiness",
+        "purpose": "Özünəinam (self-efficacy), iş axtarışı motivasiyası, maneələr və sahibkarlıq/özünüməşğulluq meylinin ölçülməsi"
+      }
+    ],
+    "dual_output_model": {
+      "citizen_view": "Güclü tərəflərə fokuslanan (defisit yox!) vizual profil, uyğun peşələr (ISCO/Peşələrin Atlası məntiqi), bacarıq boşluğunu bağlayan BACAR/təlim modulları və paylaşılabilir 'Bacarıq Pasportu'",
+      "counselor_view": "Estoniya OTT və Almaniya BPS üslubunda şəffaf, izah edilə bilən siqnallar (niyə bu tövsiyə çıxdı, müsahibədə hansı suallar verilməlidir, hansı aktiv məşğulluq tədbiri — təlim, işəgötürənlə görüş, özünüməşğulluq, psixoloji dəstək — uyğundur)"
+    },
+    "anti_patterns_to_avoid": [
+      "30+ dəqiqəlik uzun və yorucu test axını (MySkills / köhnə Skills Health Check səhvi)",
+      "Qırmızı/defisit fokuslu bal cədvəli",
+      "İzaholunmaz 'qara qutu' AI skoru və ya avtomatik məhdudiyyət",
+      "5-6 şkalada qeyri-sabit Thurstonian IRT tətbiqi",
+      "Yalnız ali təhsilli ofis işçilərinə yönəlik akademik dil"
+    ]
+  }
+}

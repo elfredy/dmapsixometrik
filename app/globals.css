@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f3efe6;
+  --ink: #1c2421;
+  --muted: #5c675f;
+  --line: #ddd4c4;
+  --card: #fffdf8;
+  --pine: #0257bf;
+  --pine-dark: #014494;
+  --copper: #b8612f;
+  --sand: #e7dfd0;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-pine: var(--pine);
+  --color-pine-dark: var(--pine-dark);
+  --color-copper: var(--copper);
+  --color-sand: var(--sand);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(2, 87, 191, 0.08), transparent 28%),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), "Noto Sans", sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
